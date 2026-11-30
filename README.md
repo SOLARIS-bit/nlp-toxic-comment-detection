@@ -1,31 +1,54 @@
-# Toxic Comment Detection — NLP Final Project
+# Toxic Comment Classification — NLP Final Project
 
-End-to-end Natural Language Processing (NLP) project for detecting and classifying toxic online comments, developed as part of the **NLP Final Project** course (instructor: Marion Schaeffer, oral defense in January 2027)[span_1](start_span)[span_1](end_span).
+End-to-end NLP project for toxic comment classification (aivancity — Instructor: Marion Schaeffer). The project is currently in the initial setup and scoping phase; experiments and implementation have not started yet.
 
-## Problem Statement
-Online platforms face high volumes of abusive or harmful comments across multiple dimensions (such as toxicity, severe toxicity, obscenity, threats, insults, and identity hate). The objective of this project is to build a reproducible NLP classification pipeline, perform an in-depth exploratory data analysis (EDA), compare classical and Transformer-based architectures on the exact same test split, and evaluate performance with task-adapted metrics and error analysis[span_2](start_span)[span_2](end_span).
+## Team Members & Roles
+- **Mahek MAKWANA** — Project setup, baseline modeling, evaluation & error analysis
+- **Kennedy MBA** — Data pipeline, EDA & preprocessing, Transformer/neural modeling & demo
 
-## Dataset
-* **Intended Dataset:** Jigsaw Toxic Comment Classification Dataset (via Kaggle / Hugging Face)
-* **Data Policy:** Large raw datasets and trained model weights are **not** committed to this repository; download instructions or scripts are placed under `data/`[span_3](start_span)[span_3](end_span).
+## Problem Statement & Planned Approach
+We plan to build a text classification pipeline to detect and categorize toxic online comments on the same data split and test set:
+- **Baseline model:** TF-IDF + Logistic Regression (or Linear model)
+- **Neural / Transformer model:** Fine-tuned Transformer (e.g., `DistilBERT` or `CamemBERT` depending on dataset language)
 
-## Planned Approaches & Comparison
-All models will be trained and evaluated on the **same data split and test set**[span_4](start_span)[span_4](end_span), comparing performance as well as inference time, model size, data/compute requirements, and interpretability[span_5](start_span)[span_5](end_span):
-1. **Baseline:** TF-IDF vectorization + Logistic Regression (fast, interpretable baseline)[span_6](start_span)[span_6](end_span).
-2. **Neural / Transformer Model:** Fine-tuned Transformer model (e.g., `DistilBERT` / `CamemBERT` or sentence-embedding classifier)[span_7](start_span)[span_7](end_span).
+## Planned Dataset
+- **Source:** Jigsaw Toxic Comment Classification dataset (Kaggle / Hugging Face)
+- **Data policy:** Large datasets and model weights are excluded via `.gitignore`; download instructions or scripts will be added in `data/`.
 
-## Evaluation Plan
-* **Metrics:** Precision, recall, and F1-score (macro and per-class), confusion matrix, and ROC-AUC where relevant[span_8](start_span)[span_8](end_span).
-* **Deliverables in Evaluation:** Unified test-set results table, concrete error analysis (e.g., sarcasm, context ambiguity, false positives), discussion of limitations and biases, fixed random seeds, and reproducible commands[span_9](start_span)[span_9](end_span).
+## Planned Evaluation Metrics
+- Precision, recall, F1-score (macro and per class), and confusion matrix (plus ROC-AUC where relevant)
+- Error analysis on failure cases (e.g., sarcasm, negations, false positives) and discussion of model limits and biases
+- Fixed random seeds and documented commands for reproducibility
 
 ## Repository Structure
 ```text
-project/
+nlp-toxic-comment-detection/
 ├── README.md
 ├── requirements.txt
+├── .gitignore
 ├── .env.example
-├── data/            # download script, small samples only
-├── notebooks/       # EDA and experiments (with executed outputs)
-├── src/             # preprocessing, models, training, evaluation
-├── app/             # interactive demo (Streamlit / Gradio / CLI)
-└── reports/         # figures, results tables, presentation slides (PDF)
+├── data/
+├── notebooks/
+├── src/
+├── app/
+└── reports/
+```
+
+## Setup & Usage (Planned)
+
+```
+git clone https://github.com/SOLARIS-bit/nlp-toxic-comment-detection.git
+cd nlp-toxic-comment-detection
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+
+(Training, evaluation, and demo commands will be added once the pipeline is implemented.)
+
+## Key Dates
+
+- Team & topic submission: End of November 2026
+- Final repository submission: End of December 2026
+- Oral defense & demo: January 2027
